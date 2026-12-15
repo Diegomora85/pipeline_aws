@@ -24,7 +24,13 @@ jobs:
       uses: hashicorp/setup-terraform@v4
       with:
         terraform_version: "1.17.0"
-        
+
+    
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v6
+      with:
+        role-to-assume: arn:aws:iam::901476374944:role/github_rol
+        aws-region: us-east-1  
 
     # Initialize a new or existing Terraform working directory by creating initial files, loading any remote state, downloading modules, etc.
     - name: Terraform Init

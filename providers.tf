@@ -10,8 +10,8 @@ terraform {
 }
 
 provider "aws" {
-    default_tags {
-      tags = local.tags
-    }
-  
+  default_tags {
+    tags = local.tags
+  }
+
 }
