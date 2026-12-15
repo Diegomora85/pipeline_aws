@@ -28,19 +28,19 @@ jobs:
 
     - name: Debug GitHub Context
       run: |
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Branch: $GITHUB_REF"
-          echo "Event: $GITHUB_EVENT_NAME"
-    
-
+        echo "Repository: $GITHUB_REPOSITORY"
+        echo "Branch: $GITHUB_REF"
+        echo "Event: $GITHUB_EVENT_NAME"
 
     - name: Configure AWS Credentials
       uses: aws-actions/configure-aws-credentials@v6
       with:
         role-to-assume: arn:aws:iam::901476374944:role/github_role_test
-        aws-region: us-east-1  
+        aws-region: us-east-1
 
-    # Initialize a new or existing Terraform working directory by creating initial files, loading any remote state, downloading modules, etc.
+    - name: Verify AWS Credentials
+      run: aws sts get-caller-identity
+
     - name: Terraform Init
       run: terraform init
 
